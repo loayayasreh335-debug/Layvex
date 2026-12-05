@@ -29,7 +29,7 @@ function isOpen(){return panel.classList.contains('on')}
 function addMsg(t,c){var m=mk('div','lv-m '+c);m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m}
 function opn(u){window.open(u,'_blank','noopener')}
 function act(a){if(a.k==='wa')opn('https://wa.me/'+F.wa+'?text='+encodeURIComponent(a.v));else if(a.k==='link')opn(a.v);
-else if(a.k==='go'){var s=D.getElementById(a.v);if(s){if(innerWidth<=560)closeP();s.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}}
+else if(a.k==='go'){var s=D.getElementById(a.v);if(s){if(innerWidth<=560)closeP();s.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}else if(window.livoGoto){closeP();window.livoGoto(a.v)}}
 else if(a.k==='ask'){var e=byId(a.v);if(e)ask(e)}else if(a.k==='fn'&&window[a.v]){closeP();window[a.v]()}}
 function ask(e){addMsg(e.q[lg()],'u');reply(e)}
 function reply(e){var l=lg(),d=mk('div','lv-m b lv-dots');d.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;setFace('thinking');ring(1);
@@ -38,7 +38,7 @@ if(e.acts&&e.acts.length){var w=mk('div','lv-acts');e.acts.forEach(function(a){v
 showCats();msgs.scrollTop=msgs.scrollHeight},RM?0:650)}
 function ring(on){[fab,avw].forEach(function(x){x.classList.toggle('think',!!on)})}
 function talk(){[fab,avw].forEach(function(x){x.classList.add('talk')});setTimeout(function(){[fab,avw].forEach(function(x){x.classList.remove('talk')})},1300)}
-var mode='cats',SUG={about:['about','vision','livo'],projects:['projects','available','sooqna','dawrna'],'livo-meet':['livo','isai'],roadmap:['available','wassalna','alamna'],game:['game','levelup'],initiative:['initiative','umbrella'],founder:['founder','vision'],invest:['investor','incubator','deck','contact'],events:['events','host'],ideas:['ideas','privacy'],join:['partner','contact']};
+var mode='cats',SUG={about:['about','vision','livo'],projects:['projects','available','sooqna','dawrna'],'livo-meet':['livo','isai'],roadmap:['available','wassalna','alamna'],game:['game','levelup'],initiative:['initiative','umbrella'],founder:['founder','vision'],invest:['investor','incubator','deck','contact'],events:['events','host'],ideas:['ideas','privacy'],join:['partner','contact'],'layvex-games':['games','g-orbit','g-darkwarrior']};
 function curSec(){var id=null;D.querySelectorAll('section[id]').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<innerHeight*.45&&r.bottom>innerHeight*.2)id=s.id});return id}
 function chip(t,f){var b=mk('button','lv-c');b.type='button';b.textContent=t;b.onclick=f;chips.appendChild(b);return b}
 function showCats(){mode='cats';chips.innerHTML='';(SUG[curSec()]||[]).forEach(function(id){var e=byId(id);if(e)chip('✨ '+e.q[lg()],function(){ask(e)}).classList.add('sg')});F.cats.forEach(function(c){chip(c.t[lg()],function(){showQs(c)})})}

@@ -6,6 +6,7 @@ function M(acts){return (acts||[]).map(function(a){return{k:a[0],t:{ar:a[1],en:a
 function E(id,face,qa,qe,aa,ae,kw,acts){L.push({id:id,face:face,q:{ar:qa,en:qe},a:{ar:aa,en:ae},kw:kw.split('|'),acts:M(acts)})}
 var WA=[['wa','واتساب','WhatsApp','مرحباً، بدي أتواصل معكم بخصوص لايفكس']];
 var DECK=['link','حمّل ملف العرض (PDF)','Download the deck (PDF)','layvex-profile.pdf'];
+var GOGAMES=['fn','صفحة الألعاب','Games page','goGames'];
 var CALL=['wa','احجز مكالمة','Book a call','مرحباً، بدي أحجز مكالمة للتعرف على لايفكس وفرص التعاون'];
 
 E('about','happy','ما هي لايفكس؟','What is LAYVEX?',
@@ -82,10 +83,10 @@ E('deck','thinking','وين بنزّل ملف العرض؟','Where can I get the
 'ملف العرض|ملف|ملفات|عرض تقديمي|بيتش|pitch|deck|presentation|pdf|profile|files',[DECK,['link','ملف الشراكات','Partnerships file','layvex-partnerships.pdf'],['wa','اطلب الملف المفصّل','Request detailed profile','مرحباً، بدي أطلب الملف التعريفي المفصّل 2026 الخاص بلايفكس'],['wa','اطلب رؤية مبنى الأعمال','Request Business Hub vision','مرحباً، بدي أطلب ملف رؤية مبنى لايفكس للأعمال'],CALL]);
 
 E('site','happy','شو في بالموقع؟','What is on the site?',
-'عن لايفكس، رؤيتنا ورسالتنا، مشاريعنا، خارطة الطريق، تحدي LEVEL UP، مبادرة مجتمعنا، المؤسس، قسم المستثمرين، الفعاليات، وصندوق الأفكار.',
-'About LAYVEX, our vision and mission, our projects, the roadmap, the LEVEL UP Challenge, the Community initiative, the founder, the investors section, events and the ideas box.',
+'عن لايفكس، رؤيتنا ورسالتنا، مشاريعنا، خارطة الطريق، تحدي LEVEL UP، مبادرة مجتمعنا، المؤسس، قسم المستثمرين، الفعاليات، وصندوق الأفكار. وبزر \"ألعاب لايفكس\" فوق بتروح لصفحة ألعابنا.',
+'About LAYVEX, our vision and mission, our projects, the roadmap, the LEVEL UP Challenge, the Community initiative, the founder, the investors section, events and the ideas box. And the \"Games\" button at the top takes you to our games page.',
 'الموقع|بالموقع|كيف استخدم|كيف ادخل|اقسام|محتوى|site|website|how to use|sections|content|navigate',
-[['go','المشاريع','Projects','projects'],['go','المؤسس','Founder','founder']]);
+[['go','المشاريع','Projects','projects'],['go','المؤسس','Founder','founder'],GOGAMES]);
 E('lang','happy','كيف أحوّل الموقع للإنجليزي؟','How do I switch the site to English?',
 'افتح القائمة المدارية (الزر الدائري فوق على الشمال) واختار اللغة، وبيتحوّل الموقع كله. وبترجع للعربي من نفس المكان.',
 'Open the orbital menu (the round button at the top left) and pick the language, and the whole site switches. You can switch back from the same place.',
@@ -94,6 +95,31 @@ E('game','excited','كيف ألعب تحدي LEVEL UP؟','How do I play the LEVE
 'اضغط "ابدأ"، وكل ما ظهرت كرة مضيئة اضغط عليها قبل ما تختفي. كل ١٠ كرات بتطلع مستوى وبتصير اللعبة أسرع!',
 'Press "Start", and whenever a glowing orb appears tap it before it vanishes. Every 10 orbs you level up and the game gets faster!',
 'لعبة|العب|تحدي|كرات|game|play|challenge|orbs',[['go','روح للعبة','Go to the game','game']]);
+E('games','excited','عندكم ألعاب؟','Do you have games?',
+'أكيد! عندنا خمس ألعاب HTML مجانية بتشتغل من المتصفح، تطوير LAYVEX ومنشورة على itch.io: مدار، مدار الجنون، حارس الفانوس، الحمامة، ودارك وورير. بتلاقيهم كلهم بصفحة \"ألعاب لايفكس\". أي وحدة بدك أحكيلك عنها؟',
+'Sure! We have five free HTML games that run in your browser, developed by LAYVEX and published on itch.io: Orbit, Orbit Madness, Lantern Keeper, Pigeon Run and Dark Warrior. You can find them all on the LAYVEX GAMES page. Which one would you like to hear about?',
+'ألعاب|العاب|ألعابكم|العابكم|عندكم ألعاب|عندكم العاب|ايتش|itch|itch io|games|layvex games|your games|do you have games',
+[['fn','افتح صفحة الألعاب','Open the games page','goGames'],['ask','مدار','Orbit','g-orbit'],['ask','مدار الجنون','Orbit Madness','g-orbit-madness'],['ask','حارس الفانوس','Lantern Keeper','g-lantern'],['ask','الحمامة','Pigeon Run','g-pigeon'],['ask','دارك وورير','Dark Warrior','g-darkwarrior']]);
+E('g-orbit','excited','شو هي لعبة مدار؟','What is the game Orbit?',
+'مدار (Orbit): بتنطلق من كوكب لكوكب باستخدام جاذبية حقيقية. بتجمع الوقود والقدرات الخاصة، وبتتفادى الثقوب السودا والمذنّبات والعواصف الشمسية، وبتسافر عبر عوالم جديدة.',
+'Orbit: launch from planet to planet using real gravity. Collect fuel and power-ups, dodge black holes, comets and solar storms, and travel through new worlds.',
+'مدار|orbit',[['link','العب مدار','Play Orbit','https://layvex.itch.io/orbit-madar'],GOGAMES]);
+E('g-orbit-madness','excited','شو هي لعبة مدار الجنون؟','What is the game Orbit Madness?',
+'مدار الجنون (Orbit Madness): بتدوّر حول النواة وبتبدّل بين 4 مدارات لتتفادى الأقواس الحمراء والمذنّبات. بتلمس الخطر عشان تشحن الطفرة وبتطوّر مركبتك.',
+'Orbit Madness: orbit the core, switch between 4 rings to dodge arcs and comets, and graze danger to charge your surge.',
+'مدار الجنون|الجنون|orbit madness|madness',[['link','العب مدار الجنون','Play Orbit Madness','https://layvex.itch.io/orbit-madness'],GOGAMES]);
+E('g-lantern','thinking','شو هي لعبة حارس الفانوس؟','What is the game Lantern Keeper?',
+'حارس الفانوس (Lantern Keeper): الليل طويل والظلال زاحفة نحو فانوسك الأخير. بتطلق نبضات نور، وبتلتقط اليراعات، وبتصمد 8 موجات لحد الفجر.',
+'Lantern Keeper: tap to fire light pulses and defend your last lantern from the shadows for 8 waves until dawn.',
+'حارس الفانوس|الفانوس|فانوس|lantern keeper|lantern',[['link','العب حارس الفانوس','Play Lantern Keeper','https://layvex.itch.io/lantern-keeper'],GOGAMES]);
+E('g-pigeon','happy','شو هي لعبة الحمامة؟','What is the game Pigeon Run?',
+'الحمامة (Pigeon Run): بتضغط لتطير بحمامتك بين العمدان! بتجمع العملات وبتطوّر من المتجر وبتفتح أشكال حمامات جديدة. كل 10 نقاط عالم جديد: عوائق طايرة، عمدان متحركة، ورياح. وفي هدية يومية.',
+'Pigeon Run: tap to flap your pigeon through the pipes. Collect coins, upgrade in the shop and unlock new looks. A new world every 10 points with flying obstacles, moving pipes and wind.',
+'الحمامه|حمامه|حمامة|pigeon run|pigeon',[['link','العب الحمامة','Play Pigeon Run','https://layvex.itch.io/pigeon-run'],GOGAMES]);
+E('g-darkwarrior','surprised','شو هي لعبة دارك وورير؟','What is the game Dark Warrior?',
+'دارك وورير (Dark Warrior): بتنجو في المدينة الميتة. 7 أسلحة، كامب بجدران وأبراج وألغام، شريكة ذكية بتأمرها، سيارات وأحداث وزعماء. بتشتغل طولي وعرضي وبدون إنترنت. فيها عنف كرتوني ودم، فهي مناسبة من عمر 12 وفوق.',
+'Dark Warrior: survive the dead city. Scavenge weapons, defend your camp, command your AI partner, drive cars, face bosses. Works in portrait and landscape, and offline. It contains cartoon violence and blood, so it is rated 12+.',
+'دارك وورير|دارك|وورير|زومبي|زومبى|dark warrior|dark|zombie|zombies',[['link','العب دارك وورير','Play Dark Warrior','https://layvex.itch.io/dark-warrior'],GOGAMES]);
 E('share','happy','كيف أشارك الموقع؟','How do I share the site?',
 'بزر "شارك الموقع" بآخر الصفحة. بيفتح خيارات المشاركة بجهازك، أو بينسخ الرابط لو جهازك ما بيدعمها.',
 'With the "Share this site" button at the bottom of the page. It opens your device share options, or copies the link if your device does not support them.',
@@ -143,7 +169,8 @@ window.LIVO_FAQ={
  cats:[
   {t:{ar:'عن لايفكس',en:'About LAYVEX'},ids:['about','founder','vision','livo','levelup']},
   {t:{ar:'المشاريع',en:'Projects'},ids:['projects','available','sooqna','city','dawrna','alamna','wassalna']},
-  {t:{ar:'تواصل وشراكات',en:'Contact and partners'},ids:['contact','partner','investor','incubator','deck']},
+  {t:{ar:'الألعاب',en:'Games'},ids:['games','g-orbit','g-orbit-madness','g-lantern','g-pigeon','g-darkwarrior']},
+   {t:{ar:'تواصل وشراكات',en:'Contact and partners'},ids:['contact','partner','investor','incubator','deck']},
   {t:{ar:'الموقع',en:'The site'},ids:['site','lang','game','share','ideas','privacy']},
   {t:{ar:'المبادرة والفعاليات',en:'Initiative and events'},ids:['initiative','umbrella','events','host','isai']}
  ],
