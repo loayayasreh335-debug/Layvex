@@ -210,7 +210,8 @@ footer .btn{margin-top:30px}
 .pic.g-pic{height:auto;aspect-ratio:630/500;background:#0a1222;overflow:hidden}
 .pic.g-pic img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
 .g-card .info>.tag{align-self:flex-start}
-.fcity{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:24;padding:2px 14px;border-radius:99px;border:1px solid rgba(0,210,255,.55);background:rgba(5,7,10,.8);color:#00d2ff;font:800 .74rem Tajawal,sans-serif;text-decoration:none;white-space:nowrap;line-height:1.5;animation:fcg 2.8s ease-in-out infinite}@keyframes fcg{50%{box-shadow:0 0 14px rgba(0,210,255,.6)}}#orb.open~.fcity{opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.fcity{animation:none}}
+@media(max-width:520px){.topnav{gap:0!important;padding:3px!important}.topnav a{padding:7px 8px!important;font-size:.63rem!important;letter-spacing:0!important;line-height:1.4!important}}
+@media(max-width:380px){.topnav a{padding:7px 6px!important;font-size:.58rem!important}}
 </style>
 <link rel="stylesheet" href="livo/livo.css">
 </head>
@@ -252,9 +253,7 @@ addEventListener('pageshow',function(e){if(e.persisted){var w=D.getElementById('
 <canvas id="bg"></canvas>
 <div class="toplogo"><img src="assets/px-mark.png" alt="شعار لايفكس"></div>
 <button class="lang" id="gl" type="button" aria-label="Language"><span id="glt">EN</span></button>
-<nav class="topnav" data-dyn aria-label="Main"><a href="index.html" onclick="layvexNav(event)"><span class="l-ar">الرئيسية</span><span class="l-en">Home</span></a><a href="games.html" class="on"><span class="l-ar">ألعاب لايفكس</span><span class="l-en">Games</span></a></nav>
-<a class="fcity" href="future-city.html"><span class="l-ar">مدينة المستقبل</span><span class="l-en">Future City</span></a>
-
+<nav class="topnav" data-dyn aria-label="Main"><a href="index.html" onclick="layvexNav(event)"><span class="l-ar">الرئيسية</span><span class="l-en">Home</span></a><a href="games.html" class="on"><span class="l-ar">ألعاب لايفكس</span><span class="l-en">Games</span></a><a href="future-city.html"><span class="l-ar">مدينة المستقبل</span><span class="l-en">Future City</span></a></nav>
 <div class="wrap">
 <header class="g-head">
   <div class="plogo" aria-hidden="true"><img class="pring" src="assets/px-ring.png" alt=""><img class="pL" src="assets/px-L.png" alt=""></div>
