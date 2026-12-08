@@ -237,10 +237,10 @@ W.layvexGo=function(url,ev){
  try{ss.lv_lang=D.documentElement.lang==='en'?'en':'ar'}catch(e){}
  if(W.__lvgo)return;
  if(RM){location.href=url;return}
- W.__lvgo=1;var toG=/games\.html/.test(url),from=toG?'main':'px',to=toG?'px':'main',x=innerWidth/2,y=innerHeight/2;
+ W.__lvgo=1;var toG=/games\.html/.test(url),toC=/future-city/.test(url),from=/games\.html/.test(location.pathname)?'px':'main',to=toG?'px':'main',x=innerWidth/2,y=innerHeight/2;
  if(ev&&(ev.clientX||ev.clientY)){x=ev.clientX;y=ev.clientY}
  else if(ev&&ev.currentTarget&&ev.currentTarget.getBoundingClientRect){var r=ev.currentTarget.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
- try{ss.lv_warp=toG?'games':'home'}catch(e){}
+ try{ss.lv_warp=toG?'games':(toC?'city':'home')}catch(e){}
  var w=build('dep',x,y,0),cv=w.querySelector('#wm');draw(cv,from,256);
  setTimeout(function(){w.classList.add('cov');morph(cv,from,to,640,function(){w.classList.add('fl');setTimeout(function(){w.classList.remove('fl')},90)})},480);
  setTimeout(function(){location.href=url},1250)};
@@ -253,7 +253,7 @@ addEventListener('pageshow',function(e){if(e.persisted){var w=D.getElementById('
 <canvas id="bg"></canvas>
 <div class="toplogo"><img src="assets/px-mark.png" alt="شعار لايفكس"></div>
 <button class="lang" id="gl" type="button" aria-label="Language"><span id="glt">EN</span></button>
-<nav class="topnav" data-dyn aria-label="Main"><a href="index.html" onclick="layvexNav(event)"><span class="l-ar">الرئيسية</span><span class="l-en">Home</span></a><a href="games.html" class="on"><span class="l-ar">ألعاب لايفكس</span><span class="l-en">Games</span></a><a href="future-city.html"><span class="l-ar">مدينة المستقبل</span><span class="l-en">Future City</span></a></nav>
+<nav class="topnav" data-dyn aria-label="Main"><a href="index.html" onclick="layvexNav(event)"><span class="l-ar">الرئيسية</span><span class="l-en">Home</span></a><a href="games.html" class="on"><span class="l-ar">ألعاب لايفكس</span><span class="l-en">Games</span></a><a href="future-city.html" onclick="layvexNav(event)"><span class="l-ar">مدينة المستقبل</span><span class="l-en">Future City</span></a></nav>
 <div class="wrap">
 <header class="g-head">
   <div class="plogo" aria-hidden="true"><img class="pring" src="assets/px-ring.png" alt=""><img class="pL" src="assets/px-L.png" alt=""></div>
